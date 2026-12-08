@@ -20,12 +20,15 @@
       --amber-soft: #fffbeb;
       --rose: #be123c;
       --rose-soft: #fff1f2;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
       --dark: #141923;
       --radius: 14px;
       --shadow: 0 6px 24px rgba(20, 25, 35, 0.06);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
@@ -37,7 +40,7 @@
     .container {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 20px 18px 64px;
+      padding: 20px 18px 72px;
     }
 
     .topbar {
@@ -77,6 +80,53 @@
       align-items: center;
     }
 
+    .quick-nav {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+    }
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .jump-link {
+      text-decoration: none;
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .jump-link:hover {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+    .jump-link.highlight {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border-color: #c7d2fe;
+    }
+    .jump-link.highlight:hover {
+      background: var(--indigo);
+      color: #fff;
+    }
+
     button {
       font-family: inherit;
       cursor: pointer;
@@ -94,6 +144,8 @@
     .btn-secondary:hover { background: #1858c7; }
     .btn-teal { background: var(--teal); color: #fff; }
     .btn-teal:hover { background: #115e59; }
+    .btn-indigo { background: var(--indigo); color: #fff; }
+    .btn-indigo:hover { background: #3730a3; }
     .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.2); }
     .btn-ghost:hover { background: rgba(255,255,255,0.2); }
     .btn-light { background: var(--surface-alt); color: var(--ink); border-color: var(--line); }
@@ -123,6 +175,14 @@
       margin-top: 18px;
       box-shadow: var(--shadow);
     }
+    .card-extra {
+      background: var(--surface);
+      border: 2px solid #c7d2fe;
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-top: 22px;
+      box-shadow: var(--shadow);
+    }
     .card-head {
       display: flex;
       flex-wrap: wrap;
@@ -146,6 +206,10 @@
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
+    }
+    .badge-indigo {
+      background: var(--indigo-soft);
+      color: var(--indigo);
     }
 
     .formula-box {
@@ -176,6 +240,22 @@
       border-radius: 10px;
       padding: 10px 14px;
       font-size: 0.86rem;
+    }
+    .logic-panel {
+      margin-top: 12px;
+      background: var(--indigo-soft);
+      border: 1px solid #c7d2fe;
+      color: #1e1b4b;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+    }
+    .logic-panel ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    .logic-panel li {
+      margin-bottom: 5px;
     }
     .var-legend {
       margin-top: 12px;
@@ -353,6 +433,42 @@
       color: var(--muted);
     }
 
+    .extra-skill-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .extra-skill-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .extra-skill-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .cast-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .cast-tag.hot {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .cast-tag.aura {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
     .flower-split {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -471,7 +587,7 @@
     <header class="topbar">
       <div class="title-wrap">
         <h1>AIKA補治癒量模擬與測算器</h1>
-        <span class="subtle-note">三組實測擬合版 · k=0.226 · 魔攻×1.057</span>
+        <span class="subtle-note">一頁長卷版 · 額外新增活力/榮耀/瞬發技能區 · k=0.226 · 魔攻×1.057</span>
       </div>
       <div class="top-actions">
         <button class="btn-primary" id="btnTopSim">立即模擬施放測試</button>
@@ -479,6 +595,17 @@
         <button class="btn-ghost" id="btnSampleFill">填入實測面板 (5745/3050)</button>
       </div>
     </header>
+
+    <nav class="quick-nav" aria-label="一頁長卷快速跳轉">
+      <div class="quick-links">
+        <a class="jump-link" href="#formulaSection">① 公式與單項精算</a>
+        <a class="jump-link" href="#unifiedTestCenter">② 11項技能矩陣與疊加</a>
+        <a class="jump-link highlight" href="#extraInstantSection">③ 額外新增：活力／榮耀／後續瞬發技能 &amp; 邏輯</a>
+        <a class="jump-link" href="#diagnoseGmSection">④ 反推診斷與 GM 邏輯</a>
+        <a class="jump-link" href="#wikiRefSection">⑤ 逐級數值對照表</a>
+      </div>
+      <span class="help-text" style="margin:0;">一頁長卷模式（全展開）</span>
+    </nav>
 
     <div class="instant-banner" id="instantBanner">
       <span id="instantBannerText">已執行模擬</span>
@@ -684,7 +811,7 @@
             <span>技能等級配置與實戰測試中心</span>
             <span class="badge">單項 ＋ 疊加整合</span>
           </h2>
-          <div class="help-text">想看每項技能逐級完整數值表，請滑動到頁面最下方。</div>
+          <div class="help-text">下方已額外新增「活力／榮耀／後續瞬發技能專區」並完整寫入計算邏輯說明；最下方亦有逐級數值對照表。</div>
         </div>
         <div class="top-actions">
           <button class="btn-sm btn-light" id="btnAllLv1">全部設為 Lv.1</button>
@@ -745,7 +872,49 @@
       </div>
     </section>
 
-    <div class="two-col">
+    <section class="card-extra" id="extraInstantSection">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">
+            <span>【額外新增專區】活力治癒 · 榮耀之花 · 後續瞬發技能與完整計算邏輯</span>
+            <span class="badge badge-indigo">額外多 · 非拆開</span>
+          </h2>
+          <div class="help-text">涵蓋「活力治癒 Rejuvenate」、「榮耀之花 Glory's Flowers」以及其後的瞬發技能（加護治癒 Holy Intervention、主神降臨 Aika's Grace、強化治癒 Enhanced Cure），並寫明完整判定邏輯。</div>
+        </div>
+        <div class="top-actions">
+          <button class="btn-sm btn-indigo" id="btnRunExtraBatch30">活力＋榮耀＋瞬發技能 30 輪連測</button>
+          <button class="btn-sm btn-light" id="btnApplyExtraPreset">一鍵勾選：活力＋榮耀＋瞬發疊加</button>
+        </div>
+      </div>
+
+      <div class="logic-panel">
+        <strong>計算邏輯說明（活力／榮耀／後續瞬發技能判定規則）：</strong>
+        <ul>
+          <li><strong>瞬發技能門檻（施法時間 = 0s）</strong>：<code>加護治癒 (0s)</code>、<code>主神降臨 (0s)</code>、<code>強化治癒 (0s)</code> 皆屬於無施法時間的瞬發技能，且<code>活力治癒 (0s)</code>、<code>榮耀之花 (0s)</code> 同樣為 0s 施法。由於施法時間皆小於 <code>1.0s</code>，<strong>寂靜意識 / 極境意識 &lt;Penance&gt;（需施法 ≥ 1.0s）不會乘算在這幾招上</strong>。</li>
+          <li><strong>榮耀之花光環乘算位置</strong>：榮耀之花自身每跳治癒與範圍內其他治療（如活力治癒、瞬發治癒）的百分比倍率屬於「總補血百分比乘區」（<code>M榮耀 = 1 + auraPct%</code>），與 <code>M強化</code> 相乘後直接作用於整份補血量。</li>
+          <li><strong>活力治癒（HoT）與多跳／瞬發疊加</strong>：活力治癒為每 2 秒一跳、持續 10 秒（共 5 跳）；在實戰疊加模擬中，若同時勾選活力治癒、榮耀之花與後續瞬發技能，每一輪會依各自係數（活力 <code>k=0.12</code>、榮耀 <code>k=0.14</code>、瞬發技能 <code>k=0.226</code>、有效魔攻 <code>m=1.057</code>）獨立套用武器浮動（±1.5%）與爆傷倍率後加總。</li>
+          <li><strong>有效面板與外部魔攻界線</strong>：只計入角色有效魔攻（<code>D有效</code>）與治療效率（<code>C</code>），外部附加魔攻（如 +58 等未計入主面板數值）不重複列入計算；神聖加護 <code>B</code> 提供固定加補與 MP 減免。</li>
+        </ul>
+      </div>
+
+      <div class="extra-skill-cards" id="extraInstantCards"></div>
+
+      <div class="step-box" style="margin-top:14px;">
+        <div class="step-title">
+          <span id="extraBatchTitle">活力＋榮耀＋後續瞬發技能 30 輪疊加統計（尚未執行）</span>
+          <span class="help-text" style="margin:0">包含：活力治癒、榮耀之花、加護治癒、主神降臨、強化治癒</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box"><span>每輪合計平均</span><strong id="exAvg">0</strong></div>
+          <div class="stat-box"><span>單輪合計最高</span><strong id="exMax">0</strong></div>
+          <div class="stat-box"><span>單輪合計最低</span><strong id="exMin">0</strong></div>
+          <div class="stat-box"><span>30 輪累計總補血</span><strong id="exTotal">0</strong></div>
+        </div>
+        <div class="log-box" id="extraLogBox">點擊上方「活力＋榮耀＋瞬發技能 30 輪連測」即可查看逐輪明細。</div>
+      </div>
+    </section>
+
+    <div class="two-col" id="diagnoseGmSection">
       <section class="card" style="margin-top:0">
         <h2 class="card-title">私服實際跳血反推診斷器</h2>
         <div class="help-text">輸入私服中實際跳出的不爆補數字，在目前魔攻係數下反推吃重係數 k。</div>
@@ -830,6 +999,14 @@
       "enhanced_cure"
     ];
 
+    const EXTRA_INSTANT_KEYS = [
+      "rejuvenate",
+      "glory_flowers",
+      "intervention",
+      "grace",
+      "enhanced_cure"
+    ];
+
     const SKILLS_DB = {
       cure: {
         key: "cure", zh: "治癒", en: "Cure", kind: "heal", category: "單體快速小補", defaultK: DEFAULT_K,
@@ -910,7 +1087,7 @@
         ]
       },
       intervention: {
-        key: "intervention", zh: "加護治癒", en: "Holy Intervention", kind: "heal", category: "低血/定時觸發治療", defaultK: DEFAULT_K,
+        key: "intervention", zh: "加護治癒", en: "Holy Intervention", kind: "heal", category: "瞬發·低血/定時觸發治療", defaultK: DEFAULT_K,
         levels: [
           { lv: 1, req: 34, base: 663, mp: 292, cast: 0, cd: 20, note: "HP < 50% 或 1 分鐘後恢復 663 HP" },
           { lv: 2, req: 38, base: 797, mp: 351, cast: 0, cd: 20, note: "HP < 50% 或 1 分鐘後恢復 797 HP" },
@@ -997,7 +1174,7 @@
         ]
       },
       glory_flowers: {
-        key: "glory_flowers", zh: "榮耀之花", en: "Glory's Flowers", kind: "heal", category: "陣地治療 + 治療效果加成", defaultK: 0.14,
+        key: "glory_flowers", zh: "榮耀之花", en: "Glory's Flowers", kind: "heal", category: "瞬發陣地治療 + 治療效果加成", defaultK: 0.14,
         levels: [
           { lv: 1, req: 79, base: 580, auraPct: 20, mp: 2869, poc: 9, cast: 0, cd: 60, note: "10s 恢復 580 HP + 治療效果 +20%" },
           { lv: 2, req: 83, base: 637, auraPct: 22, mp: 3154, poc: 9, cast: 0, cd: 60, note: "10s 恢復 637 HP + 治療效果 +22%" },
@@ -1008,7 +1185,7 @@
         ]
       },
       enhanced_cure: {
-        key: "enhanced_cure", zh: "強化治癒", en: "Enhanced Cure", kind: "heal", category: "直接恢復 + 指定技能增幅（6s）", defaultK: DEFAULT_K,
+        key: "enhanced_cure", zh: "強化治癒", en: "Enhanced Cure", kind: "heal", category: "瞬發直接恢復 + 指定技能增幅（6s）", defaultK: DEFAULT_K,
         levels: [
           { lv: 1, req: 79, base: 2026, boostPct: 10, mp: 1671, poc: 10, cast: 0, cd: 6, note: "恢復 2026 HP；指定技能 +10%（6s）" },
           { lv: 2, req: 83, base: 2226, boostPct: 11, mp: 1836, poc: 10, cast: 0, cd: 6, note: "恢復 2226 HP；指定技能 +11%（6s）" },
@@ -1057,7 +1234,6 @@
       return db.levels.find(item => item.lv === n) || db.levels[0];
     }
 
-    // Penance 等百分比加成直接作用在整份總補血乘區
     function computeSkillMetrics(key, lv, overrideParams = null, options = {}) {
       const db = SKILLS_DB[key];
       const nLv = Number(lv);
@@ -1248,8 +1424,70 @@
 
       renderLevelMatrix();
       renderFlowerSplit();
+      renderExtraInstantCards();
       renderWikiTableAndDiff();
       renderGmCode(m);
+    }
+
+    function renderExtraInstantCards() {
+      const wrap = $("extraInstantCards");
+      wrap.innerHTML = "";
+
+      EXTRA_INSTANT_KEYS.forEach(key => {
+        const db = SKILLS_DB[key];
+        const lv = state.skillLevels[key] ?? 1;
+        const met = computeSkillMetrics(key, lv, null, { allowBenchZero: true });
+        const row = getLevelRow(key, lv <= 0 ? 1 : lv);
+
+        let tagClass = "cast-tag";
+        let tagLabel = "瞬發 0s";
+        if (key === "rejuvenate") { tagClass = "cast-tag hot"; tagLabel = "HoT · 瞬發 0s"; }
+        if (key === "glory_flowers") { tagClass = "cast-tag aura"; tagLabel = "陣地光環 · 瞬發 0s"; }
+
+        const card = document.createElement("div");
+        card.className = "extra-skill-item";
+        card.innerHTML = `
+          <div class="extra-skill-head">
+            <strong>${db.zh}</strong>
+            <span class="${tagClass}">${tagLabel}</span>
+          </div>
+          <div class="help-text" style="margin:0 0 6px;">${db.en} · 係數 k=${db.defaultK.toFixed(3)} · CD ${row.cd || 0}s</div>
+          <div style="font-size:0.86rem;">
+            目前設定：<strong>Lv.${lv}</strong>（${lv <= 0 ? "未點，以 Lv.1 試算" : row.note}）<br/>
+            預估單跳/單次：<strong>${fmt(met.minNormal)} ~ ${fmt(met.maxNormal)}</strong>（均 ${fmt(met.avgNormal)}）
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    function runExtraBatch30() {
+      const roundTotals = [];
+      const lines = [];
+
+      for (let r = 1; r <= 30; r++) {
+        let sum = 0;
+        const parts = EXTRA_INSTANT_KEYS.map(key => {
+          const lv = state.skillLevels[key] ?? 1;
+          const res = simulateOnce(key, lv, null, { allowBenchZero: true });
+          sum += res.value;
+          return `${res.db.zh}(Lv.${res.lv}) +${fmt(res.value)}${res.isCrit ? "(爆)" : ""}`;
+        });
+        roundTotals.push(sum);
+        lines.push(`<div class="log-line">第 ${r} 輪合計 <strong>+${fmt(sum)}</strong>（${parts.join(" ＋ ")}）</div>`);
+      }
+
+      const avg = roundTotals.reduce((a, b) => a + b, 0) / 30;
+      const max = Math.max(...roundTotals);
+      const min = Math.min(...roundTotals);
+      const total = roundTotals.reduce((a, b) => a + b, 0);
+
+      $("extraBatchTitle").textContent = "活力＋榮耀＋後續瞬發技能 30 輪疊加統計（已完成 30 輪模擬）";
+      $("exAvg").textContent = fmt(avg);
+      $("exMax").textContent = fmt(max);
+      $("exMin").textContent = fmt(min);
+      $("exTotal").textContent = fmt(total);
+      $("extraLogBox").innerHTML = lines.join("");
     }
 
     function renderLevelMatrix() {
@@ -1517,6 +1755,21 @@ function calcHeal(A, B, C, k, D_eff, m, totalMults, rng, isCrit, critDmgPct) {
 // 當前 ${m.db.zh} Lv.${state.activeLv} 不爆補平均：${Math.round(m.avgNormal)}`;
     }
 
+    function clearSimulationOutputs() {
+      state.singleLogs = [];
+      $("singleResultHeading").textContent = "單項技能 30 次統計（尚未執行）";
+      $("sAvg").textContent = "0"; $("sMax").textContent = "0"; $("sMin").textContent = "0"; $("sCritRate").textContent = "0.0%";
+      $("stackResultHeading").textContent = "共同技能疊加 30 次統計（尚未執行）";
+      $("mAvg").textContent = "0"; $("mMax").textContent = "0"; $("mMin").textContent = "0"; $("mTotal").textContent = "0";
+      $("singleLogBox").innerHTML = "尚未執行單項技能模擬。";
+      $("stackLogBox").innerHTML = "尚未執行共同技能疊加模擬。";
+
+      $("extraBatchTitle").textContent = "活力＋榮耀＋後續瞬發技能 30 輪疊加統計（尚未執行）";
+      $("exAvg").textContent = "0"; $("exMax").textContent = "0"; $("exMin").textContent = "0"; $("exTotal").textContent = "0";
+      $("extraLogBox").innerHTML = "點擊上方「活力＋榮耀＋瞬發技能 30 輪連測」即可查看逐輪明細。";
+      $("instantBanner").classList.remove("show");
+    }
+
     function applyZeroState() {
       state.healEff = 0;
       state.mAtk = 0;
@@ -1533,7 +1786,6 @@ function calcHeal(A, B, C, k, D_eff, m, totalMults, rng, isCrit, critDmgPct) {
       state.customM = DEFAULT_M;
       state.variancePct = DEFAULT_VAR_PCT;
       state.stackSelected = ["glory_flowers", "rejuvenate"];
-      state.singleLogs = [];
       SKILL_ORDER.forEach(k => { state.skillLevels[k] = 1; });
 
       $("statHealEff").value = 0; $("rangeHealEff").value = 0;
@@ -1552,15 +1804,11 @@ function calcHeal(A, B, C, k, D_eff, m, totalMults, rng, isCrit, critDmgPct) {
       $("customMagicM").value = DEFAULT_M;
       $("customVariancePct").value = DEFAULT_VAR_PCT;
 
-      $("singleResultHeading").textContent = "單項技能 30 次統計（尚未執行）";
-      $("sAvg").textContent = "0"; $("sMax").textContent = "0"; $("sMin").textContent = "0"; $("sCritRate").textContent = "0.0%";
-      $("stackResultHeading").textContent = "共同技能疊加 30 次統計（尚未執行）";
-      $("mAvg").textContent = "0"; $("mMax").textContent = "0"; $("mMin").textContent = "0"; $("mTotal").textContent = "0";
-      $("singleLogBox").innerHTML = "尚未執行單項技能模擬。";
-      $("stackLogBox").innerHTML = "尚未執行共同技能疊加模擬。";
+      clearSimulationOutputs();
       renderAll();
     }
 
+    // 僅填入實測面板數值並保持模擬結果留白，交由測試者自行操作模擬
     function applySampleState() {
       state.healEff = 5745;
       state.mAtk = 3050;
@@ -1594,6 +1842,8 @@ function calcHeal(A, B, C, k, D_eff, m, totalMults, rng, isCrit, critDmgPct) {
       $("benchTargetSkill").value = "recovery";
       $("customMagicM").value = DEFAULT_M;
       $("customVariancePct").value = DEFAULT_VAR_PCT;
+
+      clearSimulationOutputs();
       renderAll();
     }
 
@@ -1722,6 +1972,13 @@ function calcHeal(A, B, C, k, D_eff, m, totalMults, rng, isCrit, critDmgPct) {
       $("btnRunSingle1").addEventListener("click", () => runSingleSim(1));
       $("btnRunSingle30").addEventListener("click", () => runSingleSim(30));
       $("btnRunStack30").addEventListener("click", runStackSim30);
+      $("btnRunExtraBatch30").addEventListener("click", runExtraBatch30);
+
+      $("btnApplyExtraPreset").addEventListener("click", () => {
+        state.stackSelected = [...EXTRA_INSTANT_KEYS];
+        renderLevelMatrix();
+        runExtraBatch30();
+      });
 
       $("btnClearUnifiedLogs").addEventListener("click", () => {
         state.singleLogs = [];
