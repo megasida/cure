@@ -25,7 +25,7 @@
       --shadow: 0 6px 24px rgba(20, 25, 35, 0.06);
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
@@ -299,7 +299,6 @@
     }
     .bd-item strong { display: block; font-size: 0.98rem; margin-top: 2px; }
 
-    /* Unified Skill Level Matrix & Test Center */
     .step-box {
       background: var(--surface-alt);
       border: 1px solid var(--line);
@@ -474,11 +473,10 @@
 </head>
 <body>
   <div class="container">
-    <!-- Top Header -->
     <header class="topbar">
       <div class="title-wrap">
         <h1>AIKA補治癒量模擬與測算器</h1>
-        <span class="subtle-note">僅供參考</span>
+        <span class="subtle-note">僅供參考 · 測試基準 k=0.47</span>
       </div>
       <div class="top-actions">
         <button class="btn-primary" id="btnTopSim">立即模擬施放測試</button>
@@ -492,7 +490,6 @@
       <button class="btn-sm btn-light" id="btnJumpCenter">查看測試中心</button>
     </div>
 
-    <!-- Formula Banner -->
     <section class="card" id="formulaSection">
       <div class="card-head">
         <h2 class="card-title">
@@ -507,22 +504,21 @@
       </div>
 
       <div class="var-legend">
-        <div class="var-item"><strong>A</strong>：技能基礎補量（各等級固定恢復量；Lv.0 為 0）</div>
+        <div class="var-item"><strong>A</strong>：技能基礎補量（各等級固定恢復量；步驟 B 單測 Lv.0 時亦可用基礎補量試算）</div>
         <div class="var-item"><strong>B</strong>：神聖加護固定加成（Exalt 固定值；Lv.0 為 0）</div>
-        <div class="var-item"><strong>C × k</strong>：治療效率（C）× 技能吃重係數（k）</div>
+        <div class="var-item"><strong>C × k</strong>：治療效率（C）× 技能吃重係數（k，預設測試基準 0.47）</div>
         <div class="var-item"><strong>D有效</strong>：有效魔法攻擊力（僅算基礎智力魔攻 + 武器白字/強化魔攻，×0.95）</div>
         <div class="var-item"><strong>M極境</strong>：寂靜意識 / 極境意識乘算（施法 ≥ 1.0s 生效；Lv.0 不生效）</div>
         <div class="var-item"><strong>M榮耀 / M強化</strong>：榮耀之花區域增幅與強化治癒加成（Lv.0 不生效）</div>
       </div>
 
       <div class="assumption-bar">
-        <strong>計算前提假設：</strong>本測算器以<strong>「不爆補的一般治癒量（±5% 隨機浮動）」</strong>為主要分析基準；<strong>「角色暴擊 (%)」</strong>決定是否觸發爆補機率，<strong>「預估爆傷 (%)」</strong>（預設 0%，可自行輸入或設為 150%）決定爆補時乘上的倍率與浮動區間。
+        <strong>計算前提假設：</strong>本測算器以<strong>「不爆補的一般治癒量（±5% 隨機浮動）」</strong>為主要分析基準；<strong>「角色暴擊 (%)」</strong>決定是否觸發爆補機率，<strong>「預估爆傷 (%)」</strong>決定爆補時乘上的倍率與浮動區間。步驟 B 已解除「必須治癒點 1 才能測試」的限制。
       </div>
 
       <div class="live-sub" id="liveFormulaExpr">載入中...</div>
     </section>
 
-    <!-- Fused Workstation -->
     <section class="card">
       <div class="workstation-grid">
         <div>
@@ -567,7 +563,7 @@
                   <input type="number" id="statCritDmg" class="stat-num" style="width:84px" min="0" max="500" value="0" />
                 </div>
                 <input type="range" id="rangeCritDmg" min="0" max="300" step="5" value="0" />
-                <div class="help-text">例如輸入 150 代表 1.50x 爆補倍率。</div>
+                <div class="help-text">例如輸入 140 代表 1.40x 爆補倍率。</div>
               </div>
             </div>
           </div>
@@ -637,7 +633,7 @@
             <div class="field">
               <div class="field-top">
                 <label for="customCoeffK">裝備治療效率吃重係數 (k)</label>
-                <input type="number" id="customCoeffK" class="stat-num" style="width:96px" min="0" max="5" step="0.05" value="0" />
+                <input type="number" id="customCoeffK" class="stat-num" style="width:96px" min="0" max="5" step="0.01" value="0.47" />
               </div>
             </div>
           </div>
@@ -671,7 +667,6 @@
       </div>
     </section>
 
-    <!-- Merged Unified Center: 技能等級配置與實戰測試中心 -->
     <section class="card" id="unifiedTestCenter">
       <div class="card-head">
         <div>
@@ -687,7 +682,6 @@
         </div>
       </div>
 
-      <!-- Step A: Level Matrix (Lv.0 to Max, default Lv.1) -->
       <div class="step-box">
         <div class="step-title">
           <span>步驟 A：設定 11 項技能與被動等級（Lv.0 未點／不生效 ～ 滿等，預設 Lv.1）</span>
@@ -696,10 +690,9 @@
         <div class="matrix-grid" id="levelMatrixGrid"></div>
       </div>
 
-      <!-- Step B: Unified Action Bar & Simulation Output -->
       <div class="step-box" style="margin-top:14px;">
         <div class="step-title">
-          <span>步驟 B：選擇「單項技能」或「共同技能疊加」進行實戰模擬</span>
+          <span>步驟 B：選擇「單項技能」或「共同技能疊加」進行實戰模擬（可獨立選任意技能測試，不強制要求治癒 Lv.1）</span>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <label for="benchTargetSkill" style="font-size:0.84rem; font-weight:600;">單項技能：</label>
             <select id="benchTargetSkill"></select>
@@ -718,7 +711,6 @@
 
         <div class="flower-split" id="flowerSplitBox"></div>
 
-        <!-- Single Skill 30-Cast Stats -->
         <div style="margin-top:10px;">
           <div style="font-size:0.86rem; font-weight:700; color:var(--teal);" id="singleResultHeading">單項技能 30 次統計（尚未執行）</div>
           <div class="stats-grid">
@@ -730,7 +722,6 @@
           <div class="log-box" id="singleLogBox">尚未執行單項技能模擬。</div>
         </div>
 
-        <!-- Multi-Skill Stacking 30-Cast Stats -->
         <div style="margin-top:16px;">
           <div style="font-size:0.86rem; font-weight:700; color:var(--accent);" id="stackResultHeading">共同技能疊加 30 次統計（尚未執行）</div>
           <div class="stats-grid">
@@ -744,7 +735,6 @@
       </div>
     </section>
 
-    <!-- GM Reverse & Code -->
     <div class="two-col">
       <section class="card" style="margin-top:0">
         <h2 class="card-title">私服實際跳血反推診斷器</h2>
@@ -765,7 +755,6 @@
       </section>
     </div>
 
-    <!-- Bottom Full-Width 100% Wiki Reference Table -->
     <section class="card" id="wikiRefSection">
       <div class="card-head">
         <div>
@@ -797,7 +786,6 @@
     </section>
   </div>
 
-  <!-- Research Modal -->
   <div class="modal-backdrop" id="researchModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="card-head">
@@ -806,14 +794,16 @@
       </div>
       <ul class="diff-list">
         <li><strong>魔攻採計範圍（美服 / 日服 / 華人社群共識）</strong>：面板有效魔攻主要以基礎智力魔攻與武器本身/強化魔攻為核心；祝福、芙蘭、聖物或坐騎石等外部加成在補血換算中通常不計入或採計方式不同，且魔攻與補量並非絕對 1:1。</li>
-        <li><strong>裝備治癒量吃重係數（k）</strong>：不同治療技能對「治療效率 / 最大治癒量」的吃重比例有差異，單體小補吃重較高，大補、群補與持續恢復（HoT）每跳則較低，若私服誤套單體係數會導致每跳異常偏高。</li>
+        <li><strong>裝備治癒量吃重係數（k）</strong>：不同治療技能對「治療效率 / 最大治癒量」的吃重比例有差異，目前先以實測貼近的 <code>0.47</code> 作為測試基準，方便比對各技能與被動倍率。</li>
         <li><strong>被動條件與施法時間</strong>：像寂靜意識（Penance）等需施法時間達標（如 ≥ 1.0s）的被動，若因加速效果導致實際施法低於門檻，可能影響加成是否生效，需依私服核心實測確認。</li>
-        <li><strong>暴擊與爆傷機制</strong>：各國社群普遍確認治療可觸發暴擊，但暴擊率面板數值如何換算成實際觸發機率、以及各類技能是否皆獨立判定暴擊，在各服資料中皆屬經驗實測為主，因此本工具將不爆補一般浮動設為主基準，並讓使用者自行輸入預估爆傷做對照。</li>
+        <li><strong>暴擊與爆傷機制</strong>：各國社群普遍確認治療可觸發暴擊，本工具將不爆補一般浮動設為主基準，並讓使用者自行輸入預估爆傷做對照。</li>
       </ul>
     </div>
   </div>
 
   <script>
+    const TEST_DEFAULT_K = 0.47;
+
     const SKILL_ORDER = [
       "cure",
       "rejuvenate",
@@ -830,7 +820,7 @@
 
     const SKILLS_DB = {
       cure: {
-        key: "cure", zh: "治癒", en: "Cure", kind: "heal", category: "單體快速小補", defaultK: 1.0,
+        key: "cure", zh: "治癒", en: "Cure", kind: "heal", category: "單體快速小補", defaultK: TEST_DEFAULT_K,
         levels: [
           { lv: 1, req: 4, base: 93, mp: 46, cast: 1.0, cd: 1, note: "Heal Lvl + 93" },
           { lv: 2, req: 8, base: 124, mp: 61, cast: 1.0, cd: 1, note: "Heal Lvl + 124" },
@@ -887,7 +877,7 @@
         ]
       },
       corona: {
-        key: "corona", zh: "集體治癒", en: "Healing Corona", kind: "heal", category: "6M 範圍群補 + 物傷護盾", defaultK: 0.65,
+        key: "corona", zh: "集體治癒", en: "Healing Corona", kind: "heal", category: "6M 範圍群補 + 物傷護盾", defaultK: TEST_DEFAULT_K,
         levels: [
           { lv: 1, req: 25, base: 441, shield: 331, mp: 340, cast: 3.0, cd: 3, note: "6m 內恢復 441 + 60s 物盾 331" },
           { lv: 2, req: 29, base: 530, shield: 398, mp: 408, cast: 3.0, cd: 3, note: "6m 內恢復 530 + 60s 物盾 398" },
@@ -908,7 +898,7 @@
         ]
       },
       intervention: {
-        key: "intervention", zh: "加護治癒", en: "Holy Intervention", kind: "heal", category: "低血/定時觸發治療", defaultK: 0.65,
+        key: "intervention", zh: "加護治癒", en: "Holy Intervention", kind: "heal", category: "低血/定時觸發治療", defaultK: TEST_DEFAULT_K,
         levels: [
           { lv: 1, req: 34, base: 663, mp: 292, cast: 0, cd: 20, note: "HP < 50% 或 1 分鐘後恢復 663 HP" },
           { lv: 2, req: 38, base: 797, mp: 351, cast: 0, cd: 20, note: "HP < 50% 或 1 分鐘後恢復 797 HP" },
@@ -929,7 +919,7 @@
         ]
       },
       recovery: {
-        key: "recovery", zh: "完全治癒", en: "Revelation", kind: "heal", category: "單體大補 + 解除詛咒/減益", defaultK: 0.65,
+        key: "recovery", zh: "完全治癒", en: "Revelation", kind: "heal", category: "單體大補 + 解除詛咒/減益", defaultK: TEST_DEFAULT_K,
         levels: [
           { lv: 1, req: 40, base: 1737, mp: 764, cast: 2.0, cd: 2, note: "恢復 1737 HP 並解除所有詛咒與減益" },
           { lv: 2, req: 44, base: 2028, mp: 892, cast: 2.0, cd: 2, note: "恢復 2028 HP 並解除所有詛咒與減益" },
@@ -950,7 +940,7 @@
         ]
       },
       grace: {
-        key: "grace", zh: "主神降臨", en: "Aika's Grace", kind: "heal", category: "瞬發巨補 + 全屬性免疫", defaultK: 0.65,
+        key: "grace", zh: "主神降臨", en: "Aika's Grace", kind: "heal", category: "瞬發巨補 + 全屬性免疫", defaultK: TEST_DEFAULT_K,
         levels: [
           { lv: 1, req: 59, base: 5750, mp: 1898, poc: 3, cast: 0, cd: 120, note: "恢復 5750 HP，全屬性免疫 5s" },
           { lv: 2, req: 63, base: 6410, mp: 2115, poc: 3, cast: 0, cd: 120, note: "恢復 6410 HP，全屬性免疫 5s" },
@@ -1006,7 +996,7 @@
         ]
       },
       enhanced_cure: {
-        key: "enhanced_cure", zh: "強化治癒", en: "Enhanced Cure", kind: "heal", category: "直接恢復 + 指定技能增幅（6s）", defaultK: 0.65,
+        key: "enhanced_cure", zh: "強化治癒", en: "Enhanced Cure", kind: "heal", category: "直接恢復 + 指定技能增幅（6s）", defaultK: TEST_DEFAULT_K,
         levels: [
           { lv: 1, req: 79, base: 2026, boostPct: 10, mp: 1671, poc: 10, cast: 0, cd: 6, note: "恢復 2026 HP；指定技能 +10%（6s）" },
           { lv: 2, req: 83, base: 2226, boostPct: 11, mp: 1836, poc: 10, cast: 0, cd: 6, note: "恢復 2226 HP；指定技能 +11%（6s）" },
@@ -1034,7 +1024,7 @@
       benchKey: "cure",
       customBase: 0,
       customCast: 1.0,
-      customK: 1.0,
+      customK: TEST_DEFAULT_K,
       isCustomOverride: false,
       skillLevels: Object.fromEntries(SKILL_ORDER.map(k => [k, 1])),
       stackSelected: ["glory_flowers", "rejuvenate"],
@@ -1053,16 +1043,18 @@
       return db.levels.find(item => item.lv === n) || db.levels[0];
     }
 
-    function computeSkillMetrics(key, lv, overrideParams = null) {
+    // options.allowBenchZero: 允許在步驟 B 單項測試時，即使技能等級為 Lv.0 也以 Lv.1 基礎數值試算
+    function computeSkillMetrics(key, lv, overrideParams = null, options = {}) {
       const db = SKILLS_DB[key];
       const nLv = Number(lv);
-      const lvData = getLevelRow(key, nLv);
+      const effectiveLvForLookup = (nLv <= 0 && options.allowBenchZero) ? 1 : nLv;
+      const lvData = getLevelRow(key, effectiveLvForLookup);
       const exaltData = getLevelRow("exalt", state.exaltLv);
       const penanceData = getLevelRow("penance", state.penanceLv);
       const flowerData = getLevelRow("glory_flowers", state.flowerAuraLv);
       const enhData = getLevelRow("enhanced_cure", state.enhancedCureLv);
 
-      const isUnlearnedHeal = (db.kind === "heal" && nLv <= 0 && !overrideParams);
+      const isUnlearnedHeal = (db.kind === "heal" && nLv <= 0 && !overrideParams && !options.allowBenchZero);
       const baseA = isUnlearnedHeal ? 0 : (overrideParams ? overrideParams.base : (lvData.base || 0));
       const castSec = overrideParams ? overrideParams.cast : (lvData.cast || 0);
       const kCoeff = isUnlearnedHeal ? 0 : (overrideParams ? overrideParams.k : db.defaultK);
@@ -1086,10 +1078,10 @@
       const maxCrit = maxNormal * critMult;
 
       const mpSavePct = state.exaltLv > 0 ? (exaltData.mpSave || 0) : 0;
-      const mpAfterExalt = (nLv > 0 && lvData.mp) ? Math.max(0, Math.round(lvData.mp * (1 - mpSavePct / 100))) : 0;
+      const mpAfterExalt = (effectiveLvForLookup > 0 && lvData.mp) ? Math.max(0, Math.round(lvData.mp * (1 - mpSavePct / 100))) : 0;
 
       return {
-        db, lvData, nLv, isUnlearnedHeal,
+        db, lvData, nLv, effectiveLvForLookup, isUnlearnedHeal,
         baseA, castSec, kCoeff, bFlat, cBonus, dBonus, rawSum,
         mPenance, mFlower, mEnh, multTotal,
         avgNormal, minNormal, maxNormal,
@@ -1174,13 +1166,12 @@
       if (key === "enhanced_cure") state.enhancedCureLv = validLv;
 
       $("activeSkillKey").value = key;
-      $("benchTargetSkill").value = key;
       $("wikiTableSkillSelect").value = key;
       syncActiveSkillLvSelect(validLv);
 
       $("customBaseHeal").value = row.base || 0;
       $("customCastTime").value = row.cast || 0;
-      $("customCoeffK").value = validLv === 0 ? 0 : db.defaultK;
+      $("customCoeffK").value = validLv === 0 ? TEST_DEFAULT_K : db.defaultK;
       $("activeSkillMeta").textContent = `${db.en} · ${db.category} · ${row.note}`;
     }
 
@@ -1257,7 +1248,7 @@
 
         let summaryText = "";
         if (lv === 0) {
-          summaryText = "未點（0）";
+          summaryText = "未點（可在步驟 B 單測）";
         } else if (db.kind === "heal") {
           summaryText = `不爆補 ${fmt(met.minNormal)}~${fmt(met.maxNormal)}`;
         } else if (db.kind === "passive_flat") {
@@ -1359,13 +1350,13 @@
       `;
     }
 
-    function simulateOnce(key, lv, overrideParams = null) {
-      const m = computeSkillMetrics(key, lv, overrideParams);
+    function simulateOnce(key, lv, overrideParams = null, options = {}) {
+      const m = computeSkillMetrics(key, lv, overrideParams, options);
       const rng = 0.95 + Math.random() * 0.10;
       const isCrit = Math.random() < Math.min(1, Math.max(0, state.critRate / 100));
       const critFactor = isCrit ? Math.max(1, m.critMult) : 1;
       const value = m.isUnlearnedHeal ? 0 : Math.round(m.rawSum * m.multTotal * rng * critFactor);
-      return { value, isCrit, db: m.db, lv };
+      return { value, isCrit, db: m.db, lv: m.effectiveLvForLookup, rawLv: lv };
     }
 
     function runSingleSim(times) {
@@ -1375,9 +1366,12 @@
         ? { base: state.customBase, cast: state.customCast, k: state.customK }
         : null;
 
+      // 步驟 B 單項測試解除「必須治癒點 1」限制：若該技能為 Lv.0 且未自訂覆寫，改以 Lv.1 試算
+      const simOptions = { allowBenchZero: true };
+
       const batch = [];
       for (let i = 0; i < times; i++) {
-        batch.push(simulateOnce(key, lv, ov));
+        batch.push(simulateOnce(key, lv, ov, simOptions));
       }
 
       batch.forEach(item => state.singleLogs.unshift(item));
@@ -1389,15 +1383,17 @@
       const max = Math.max(...vals);
       const min = Math.min(...vals);
       const critCnt = sample.filter(x => x.isCrit).length;
+      const dispLv = sample[0]?.lv ?? (lv <= 0 ? 1 : lv);
 
-      $("singleResultHeading").textContent = `單項技能統計（${SKILLS_DB[key].zh} Lv.${lv}，取樣 ${sample.length} 次）`;
+      $("singleResultHeading").textContent =
+        `單項技能統計（${SKILLS_DB[key].zh} Lv.${dispLv}${lv <= 0 ? " 試算" : ""}，取樣 ${sample.length} 次）`;
       $("sAvg").textContent = fmt(avg);
       $("sMax").textContent = fmt(max);
       $("sMin").textContent = fmt(min);
       $("sCritRate").textContent = `${((critCnt / sample.length) * 100).toFixed(1)}%`;
 
       $("singleLogBox").innerHTML = state.singleLogs.slice(0, 30).map((it, idx) =>
-        `<div class="log-line">#${idx + 1} ${it.db.zh} Lv.${it.lv} → <strong>+${fmt(it.value)}</strong>${it.isCrit ? `<span class="crit-tag">爆補 ${state.critDmg}%</span>` : ""}</div>`
+        `<div class="log-line">#${idx + 1} ${it.db.zh} Lv.${it.lv}${it.rawLv <= 0 ? "(試算)" : ""} → <strong>+${fmt(it.value)}</strong>${it.isCrit ? `<span class="crit-tag">爆補 ${state.critDmg}%</span>` : ""}</div>`
       ).join("") || "尚未執行單項技能模擬。";
 
       return batch[batch.length - 1];
@@ -1482,12 +1478,12 @@
 
       $("diffAnalysisBox").innerHTML = diffs.length
         ? `<strong>差異分析：</strong>${diffs.join("；")}`
-        : `<strong>差異分析：</strong>目前「${db.zh} Lv.${state.activeLv}」與 Wiki 官方基準一致，無自訂覆寫差異。`;
+        : `<strong>差異分析：</strong>目前「${db.zh} Lv.${state.activeLv}」與 Wiki 官方基準一致（測試係數 k = ${TEST_DEFAULT_K}），無自訂覆寫差異。`;
     }
 
     function renderGmCode(m) {
       $("gmCodeBlock").textContent =
-`// AIKA 補治癒量計算邏輯對照
+`// AIKA 補治癒量計算邏輯對照（測試係數 k = ${TEST_DEFAULT_K}）
 // 面板：治療效率=${state.healEff}, 有效魔攻=${state.mAtk}, 角色暴擊=${state.critRate}%, 預估爆傷=${state.critDmg}%
 function calcHeal(A, B, C, k, D_eff, mults, rng, isCrit, critDmgPct) {
   const baseSum = A + B + (C * k) + (D_eff * 0.95);
@@ -1525,6 +1521,7 @@ function calcHeal(A, B, C, k, D_eff, mults, rng, isCrit, critDmgPct) {
       $("enhancedCureEnabled").checked = false; $("enhancedCureLevel").value = 1;
 
       selectSkillAndLevel("cure", 1);
+      $("customCoeffK").value = TEST_DEFAULT_K;
 
       $("singleResultHeading").textContent = "單項技能 30 次統計（尚未執行）";
       $("sAvg").textContent = "0"; $("sMax").textContent = "0"; $("sMin").textContent = "0"; $("sCritRate").textContent = "0.0%";
@@ -1536,29 +1533,27 @@ function calcHeal(A, B, C, k, D_eff, mults, rng, isCrit, critDmgPct) {
     }
 
     function applySampleState() {
-      state.healEff = 4100;
-      state.mAtk = 2802;
-      state.critRate = 40;
-      state.critDmg = 150;
-      state.exaltLv = 10;
-      state.penanceEnabled = true;
-      state.penanceLv = 4;
+      state.healEff = 6505;
+      state.mAtk = 6770;
+      state.critRate = 14;
+      state.critDmg = 140;
+      state.exaltLv = 1;
+      state.penanceEnabled = false;
+      state.penanceLv = 1;
       state.flowerAuraEnabled = false;
       state.flowerAuraLv = 1;
       state.enhancedCureEnabled = false;
       state.enhancedCureLv = 1;
       SKILL_ORDER.forEach(k => { state.skillLevels[k] = 1; });
-      state.skillLevels.exalt = 10;
-      state.skillLevels.penance = 4;
       state.stackSelected = ["glory_flowers", "rejuvenate"];
 
-      $("statHealEff").value = 4100; $("rangeHealEff").value = 4100;
-      $("statMAtk").value = 2802; $("rangeMAtk").value = 2802;
-      $("statCritRate").value = 40; $("rangeCritRate").value = 40;
-      $("statCritDmg").value = 150; $("rangeCritDmg").value = 150;
+      $("statHealEff").value = 6505; $("rangeHealEff").value = 6505;
+      $("statMAtk").value = 6770; $("rangeMAtk").value = 6770;
+      $("statCritRate").value = 14; $("rangeCritRate").value = 14;
+      $("statCritDmg").value = 140; $("rangeCritDmg").value = 140;
 
-      $("exaltLevel").value = 10;
-      $("penanceEnabled").checked = true; $("penanceLevel").value = 4;
+      $("exaltLevel").value = 1;
+      $("penanceEnabled").checked = false; $("penanceLevel").value = 1;
       $("flowerAuraEnabled").checked = false; $("flowerAuraLevel").value = 1;
       $("enhancedCureEnabled").checked = false; $("enhancedCureLevel").value = 1;
 
@@ -1634,6 +1629,10 @@ function calcHeal(A, B, C, k, D_eff, mults, rng, isCrit, critDmgPct) {
 
       $("benchTargetSkill").addEventListener("change", e => {
         state.benchKey = e.target.value;
+        const lv = state.skillLevels[state.benchKey] ?? 1;
+        const dispLv = lv <= 0 ? 1 : lv;
+        $("singleResultHeading").textContent =
+          `單項技能 30 次統計（已切換至 ${SKILLS_DB[state.benchKey].zh} Lv.${dispLv}${lv <= 0 ? " 試算" : ""}，尚未執行）`;
       });
 
       ["customBaseHeal", "customCastTime", "customCoeffK"].forEach(id => {
